@@ -2,9 +2,9 @@
 // setPlayer() updates a controlled field silently (prefill, swap, reset).
 export function createPlayerAutocomplete(field, players, {
   status,
-  onChange = () => {},
+  onChange = () => { },
   validateSelection = () => '',
-  onInvalid = () => {},
+  onInvalid = () => { },
 } = {}) {
   const input = field.querySelector('[role="combobox"]');
   const selectedId = field.querySelector('[type="hidden"]');

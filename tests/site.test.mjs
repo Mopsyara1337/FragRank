@@ -97,7 +97,7 @@ function disclosureFixture(count, limit, noun) {
     textContent: '',
     addEventListener: (name, callback) => listeners.set(name, callback),
     setAttribute: (name, value) => attributes.set(name, value),
-    scrollIntoView: () => {},
+    scrollIntoView: () => { },
   };
   const update = createDisclosure(list, button, limit, noun);
   return { list, button, update, attributes, click: () => listeners.get('click')() };

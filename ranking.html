@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Рейтинг профессиональных игроков CS2 по демонстрационному FragScore: поиск, фильтры по стране и команде, сортировка показателей.">
+  <meta name="description"
+    content="Рейтинг профессиональных игроков CS2 по демонстрационному FragScore: поиск, фильтры по стране и команде, сортировка показателей.">
   <meta name="theme-color" content="#FFFFFF">
   <title>Рейтинг игроков — FragRank</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -11,6 +13,7 @@
   <script src="js/main.js" defer></script>
   <script src="js/ranking.js" type="module"></script>
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <header class="site-header">
@@ -19,7 +22,8 @@
         <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span>Frag<span>Rank</span></span>
       </a>
-      <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Открыть меню" hidden>
+      <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false"
+        aria-label="Открыть меню" hidden>
         <span>Меню</span><span class="menu-icon" aria-hidden="true"></span>
       </button>
       <nav class="site-nav" id="primary-navigation" aria-label="Основная навигация">
@@ -37,55 +41,99 @@
   </header>
 
   <main class="container inner-main" id="main-content" tabindex="-1">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Рейтинг игроков</span></nav>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span
+        aria-hidden="true">/</span><span aria-current="page">Рейтинг игроков</span></nav>
     <div class="page-heading">
       <p class="eyebrow">Результаты определяют позиции</p>
       <h1>Рейтинг игроков</h1>
-      <p>Профессиональные игроки CS2 в цифрах: находите участников, выбирайте команды и изучайте демонстрационный FragScore.</p>
+      <p>Профессиональные игроки CS2 в цифрах: находите участников, выбирайте команды и изучайте демонстрационный
+        FragScore.</p>
     </div>
     <section class="workspace" id="ranking-workspace" aria-labelledby="workspace-title">
-      <div class="workspace-header"><h2 id="workspace-title">Рейтинг FragRank</h2><span class="demo-badge">Демо-статистика</span></div>
+      <div class="workspace-header">
+        <h2 id="workspace-title">Рейтинг FragRank</h2><span class="demo-badge">Демо-статистика</span>
+      </div>
       <div class="ranking-intro">
-        <p>Никнеймы настоящие. Все игровые показатели вымышлены и не отражают реальные результаты игроков. Команды — справочный срез декабря 2024 года.</p>
+        <p>Никнеймы настоящие. Все игровые показатели вымышлены и не отражают реальные результаты игроков. Команды —
+          справочный срез декабря 2024 года.</p>
       </div>
       <form class="ranking-filters" id="ranking-filters" role="search" aria-label="Поиск и фильтры рейтинга">
         <fieldset disabled>
           <legend class="visually-hidden">Поиск игроков и фильтры</legend>
-          <div class="filter-field filter-field--search"><label for="player-search">Никнейм игрока</label><input type="search" id="player-search" name="nickname" placeholder="Например, NiKo" autocomplete="off" maxlength="100"></div>
-          <div class="filter-field"><label for="country-filter">Страна</label><select id="country-filter" name="country"><option value="">Все страны</option></select></div>
-          <div class="filter-field"><label for="team-filter">Команда</label><select id="team-filter" name="team"><option value="">Все команды</option></select></div>
-          <button class="reset-button" id="reset-ranking" type="button">Сбросить всё <span aria-hidden="true">↺</span></button>
+          <div class="filter-field filter-field--search"><label for="player-search">Никнейм игрока</label><input
+              type="search" id="player-search" name="nickname" placeholder="Например, NiKo" autocomplete="off"
+              maxlength="100"></div>
+          <div class="filter-field"><label for="country-filter">Страна</label><select id="country-filter"
+              name="country">
+              <option value="">Все страны</option>
+            </select></div>
+          <div class="filter-field"><label for="team-filter">Команда</label><select id="team-filter" name="team">
+              <option value="">Все команды</option>
+            </select></div>
+          <button class="reset-button" id="reset-ranking" type="button">Сбросить всё <span
+              aria-hidden="true">↺</span></button>
         </fieldset>
       </form>
-      <div class="ranking-toolbar"><p id="ranking-count" role="status" aria-live="polite" aria-atomic="true">Рейтинг игроков</p><p>Нажмите заголовок показателя для сортировки <span aria-hidden="true">↕</span></p></div>
+      <div class="ranking-toolbar">
+        <p id="ranking-count" role="status" aria-live="polite" aria-atomic="true">Рейтинг игроков</p>
+        <p>Нажмите заголовок показателя для сортировки <span aria-hidden="true">↕</span></p>
+      </div>
       <p class="ranking-feedback" id="ranking-loading">Для отображения таблицы требуется JavaScript.</p>
-      <div class="table-scroll" id="ranking-table-region" role="region" aria-label="Таблица рейтинга игроков" aria-describedby="ranking-scroll-hint" tabindex="0" hidden>
+      <div class="table-scroll" id="ranking-table-region" role="region" aria-label="Таблица рейтинга игроков"
+        aria-describedby="ranking-scroll-hint" tabindex="0" hidden>
         <table class="ranking-table">
-          <caption class="visually-hidden">Рейтинг игроков CS2. Все игровые показатели демонстрационные. Позиции определены по убыванию FragScore.</caption>
-          <thead><tr>
-            <th scope="col" aria-sort="none"><button type="button" data-sort="position" data-label="Позиция">#<span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-            <th scope="col">Игрок</th>
-            <th scope="col">Команда</th>
-            <th scope="col">Страна</th>
-            <th scope="col" aria-sort="none"><button type="button" data-sort="kd" data-label="K/D"><abbr title="Убийства / смерти">K/D</abbr><span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-            <th scope="col" aria-sort="none"><button type="button" data-sort="adr" data-label="ADR"><abbr title="Средний урон за раунд">ADR</abbr><span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-            <th scope="col" aria-sort="none"><button type="button" data-sort="hs" data-label="HS%"><abbr title="Доля убийств в голову">HS%</abbr><span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-            <th scope="col" aria-sort="none"><button type="button" data-sort="winRate" data-label="Win Rate"><abbr title="Доля выигранных матчей">Win Rate</abbr><span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-            <th scope="col" aria-sort="descending"><button type="button" data-sort="fragScore" data-label="FragScore">FragScore<span class="sort-indicator" aria-hidden="true">↓</span></button></th>
-          </tr></thead>
+          <caption class="visually-hidden">Рейтинг игроков CS2. Все игровые показатели демонстрационные. Позиции
+            определены по убыванию FragScore.</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button type="button" data-sort="position" data-label="Позиция">#<span
+                    class="sort-indicator" aria-hidden="true">↕</span></button></th>
+              <th scope="col">Игрок</th>
+              <th scope="col">Команда</th>
+              <th scope="col">Страна</th>
+              <th scope="col" aria-sort="none"><button type="button" data-sort="kd" data-label="K/D"><abbr
+                    title="Убийства / смерти">K/D</abbr><span class="sort-indicator"
+                    aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="none"><button type="button" data-sort="adr" data-label="ADR"><abbr
+                    title="Средний урон за раунд">ADR</abbr><span class="sort-indicator"
+                    aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="none"><button type="button" data-sort="hs" data-label="HS%"><abbr
+                    title="Доля убийств в голову">HS%</abbr><span class="sort-indicator"
+                    aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="none"><button type="button" data-sort="winRate" data-label="Win Rate"><abbr
+                    title="Доля выигранных матчей">Win Rate</abbr><span class="sort-indicator"
+                    aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="descending"><button type="button" data-sort="fragScore"
+                  data-label="FragScore">FragScore<span class="sort-indicator" aria-hidden="true">↓</span></button></th>
+            </tr>
+          </thead>
           <tbody id="ranking-body"></tbody>
         </table>
       </div>
       <div class="empty-state" id="ranking-empty" hidden>
-        <span class="empty-symbol" aria-hidden="true">?</span><h3>Игроки не найдены</h3>
+        <span class="empty-symbol" aria-hidden="true">?</span>
+        <h3>Игроки не найдены</h3>
         <p>Попробуйте другой никнейм или измените страну и команду. Поиск и оба фильтра работают одновременно.</p>
-        <button class="reset-button" id="reset-empty-ranking" type="button">Сбросить всё <span aria-hidden="true">↺</span></button>
+        <button class="reset-button" id="reset-empty-ranking" type="button">Сбросить всё <span
+            aria-hidden="true">↺</span></button>
       </div>
-      <div class="ranking-footnote"><p>Позиция # — место в общем рейтинге по FragScore. Она сохраняется при поиске, фильтрации и сортировке других показателей.</p><p id="ranking-scroll-hint">На узком экране прокручивайте таблицу по горизонтали. Нажмите никнейм, чтобы открыть профиль игрока.</p></div>
+      <div class="ranking-footnote">
+        <p>Позиция # — место в общем рейтинге по FragScore. Она сохраняется при поиске, фильтрации и сортировке других
+          показателей.</p>
+        <p id="ranking-scroll-hint">На узком экране прокручивайте таблицу по горизонтали. Нажмите никнейм, чтобы открыть
+          профиль игрока.</p>
+      </div>
     </section>
     <details class="score-method">
       <summary>Как рассчитывается FragScore?</summary>
-      <div><p>FragScore = 0,35 × K + 0,30 × A + 0,25 × W + 0,10 × H.</p><p>K = min(K/D ÷ 2, 1) × 100; A = min(ADR ÷ 120, 1) × 100; W = Win Rate; H = HS%. Показатель находится в диапазоне от 0 до 100. Это учебная формула, а не официальный рейтинг.</p><p>K/D = убийства ÷ смерти; ADR = урон ÷ раунды; HS% = убийства в голову ÷ все убийства × 100; Win Rate = победы ÷ матчи × 100. В наборе данных один матч означает одну сыгранную карту. Сортировка и расчёты используют полную точность; округление применяется только при выводе.</p></div>
+      <div>
+        <p>FragScore = 0,35 × K + 0,30 × A + 0,25 × W + 0,10 × H.</p>
+        <p>K = min(K/D ÷ 2, 1) × 100; A = min(ADR ÷ 120, 1) × 100; W = Win Rate; H = HS%. Показатель находится в
+          диапазоне от 0 до 100. Это учебная формула, а не официальный рейтинг.</p>
+        <p>K/D = убийства ÷ смерти; ADR = урон ÷ раунды; HS% = убийства в голову ÷ все убийства × 100; Win Rate = победы
+          ÷ матчи × 100. В наборе данных один матч означает одну сыгранную карту. Сортировка и расчёты используют полную
+          точность; округление применяется только при выводе.</p>
+      </div>
     </details>
     <div class="next-step"><a class="text-link" href="index.html">На главную <span aria-hidden="true">→</span></a></div>
   </main>
@@ -93,21 +141,31 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <a class="logo" href="index.html" aria-label="FragRank — главная"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Frag<span>Rank</span></span></a>
-        <nav class="footer-nav" aria-label="Навигация в подвале"><a href="ranking.html">Рейтинг</a><a href="stats.html">Статистика</a><a href="about.html">О проекте</a></nav>
+        <a class="logo" href="index.html" aria-label="FragRank — главная"><span class="logo-mark"
+            aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Frag<span>Rank</span></span></a>
+        <nav class="footer-nav" aria-label="Навигация в подвале"><a href="ranking.html">Рейтинг</a><a
+            href="stats.html">Статистика</a><a href="about.html">О проекте</a></nav>
       </div>
-      <div class="footer-bottom"><p>© 2026 FragRank. Учебный проект по веб-разработке.</p><p>Демонстрационные данные · Не связан с Valve.</p></div>
+      <div class="footer-bottom">
+        <p>© 2026 FragRank. Учебный проект по веб-разработке.</p>
+        <p>Демонстрационные данные · Не связан с Valve.</p>
+      </div>
     </div>
   </footer>
   <template id="ranking-row-template">
     <tr>
       <td class="ranking-position" data-position></td>
-      <th scope="row"><a class="ranking-player" data-player-link><span class="avatar" data-avatar aria-hidden="true"></span><span data-nickname></span></a></th>
-      <td data-team></td><td class="ranking-country" data-country></td>
-      <td class="ranking-number" data-kd></td><td class="ranking-number" data-adr></td>
-      <td class="ranking-number" data-hs></td><td class="ranking-number" data-win-rate></td>
+      <th scope="row"><a class="ranking-player" data-player-link><span class="avatar" data-avatar
+            aria-hidden="true"></span><span data-nickname></span></a></th>
+      <td data-team></td>
+      <td class="ranking-country" data-country></td>
+      <td class="ranking-number" data-kd></td>
+      <td class="ranking-number" data-adr></td>
+      <td class="ranking-number" data-hs></td>
+      <td class="ranking-number" data-win-rate></td>
       <td class="ranking-score" data-frag-score></td>
     </tr>
   </template>
 </body>
+
 </html>
